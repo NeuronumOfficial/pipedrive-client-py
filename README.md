@@ -6,8 +6,8 @@ A Python client library for the Pipedrive REST API. It provides typed request an
 
 - Python 3.11+
 - [HTTPX](https://www.python-httpx.org/) 0.29.x for HTTP requests
-- [attrs](https://www.attrs.org/) 26.1.x for typed models
-- [cattrs](https://cattrs.readthedocs.io/) 26.2.x for model conversion
+- [attrs](https://www.attrs.org/) >=24.3.0,<27 for typed models
+- [cattrs](https://cattrs.readthedocs.io/) >=24.1.3,<27 for model conversion
 - [Pixi](https://pixi.sh/) for environments and project tasks
 - [Hatchling](https://hatch.pypa.io/latest/build/) for packaging
 - [Ruff](https://docs.astral.sh/ruff/) 0.17.6 and [Black](https://black.readthedocs.io/) 26.12.0 for linting and formatting
