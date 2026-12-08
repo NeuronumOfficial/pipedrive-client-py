@@ -84,9 +84,7 @@ class AddFilterResponse(ModelBase):
     data: Filter | None = None
 
 
-@attr.define(auto_attribs=True, frozen=True, kw_only=True)
-class GetFilterHelpersResponse(ModelBase):
-    pass
+GetFilterHelpersResponse = dict
 
 
 @attr.define(auto_attribs=True, frozen=True, kw_only=True)
