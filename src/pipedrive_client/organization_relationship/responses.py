@@ -51,7 +51,7 @@ class RelatedOrganizationData(ModelBase):
 
 @attr.define(auto_attribs=True, frozen=True, kw_only=True)
 class GetOrganizationRelationshipsResponseRelatedObjects(ModelBase):
-    organization: RelatedOrganizationData | None = None
+    organization: dict[str, OrganizationDataWithId] | None = None
 
 
 @attr.define(auto_attribs=True, frozen=True, kw_only=True)
