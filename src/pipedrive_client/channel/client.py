@@ -1,9 +1,9 @@
 import httpx
 
 from pipedrive_client.base_client import PipedriveResourceClient
-from pipedrive_client.decorators import apiendpoint
 from pipedrive_client.channel import responses as r
 from pipedrive_client.channel import schemas as s
+from pipedrive_client.decorators import apiendpoint
 
 
 class PipedriveChannelClient(PipedriveResourceClient):

@@ -1,9 +1,9 @@
 import httpx
 
-from pipedrive_client.base_client import PipedriveResourceClient
-from pipedrive_client.decorators import apiendpoint
 from pipedrive_client.activity_field import responses as r
 from pipedrive_client.activity_field import schemas as s
+from pipedrive_client.base_client import PipedriveResourceClient
+from pipedrive_client.decorators import apiendpoint
 
 
 class PipedriveActivityFieldClient(PipedriveResourceClient):

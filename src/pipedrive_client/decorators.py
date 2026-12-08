@@ -1,6 +1,7 @@
+from collections.abc import Callable
 from functools import wraps
 from inspect import signature
-from typing import Callable, Concatenate, ParamSpec, Protocol, TypeVar
+from typing import Concatenate, ParamSpec, Protocol, TypeVar
 
 import httpx
 
@@ -36,7 +37,7 @@ def apiendpoint(*, url: str, method: str = "GET"):
             )
             return func(self, request, *args, **kwargs)
 
-        setattr(wrapper, "__signature__", public_signature)
+        wrapper.__signature__ = public_signature
         return wrapper
 
     return decorator

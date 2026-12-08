@@ -3,11 +3,11 @@ from typing import Any, Generic, Self, TypeVar, overload
 
 import httpx
 
-from pipedrive_client.base_client import PipedriveResourceClient
-from pipedrive_client.base_schema import Logger
 from pipedrive_client.activity.client import PipedriveActivityClient
 from pipedrive_client.activity_field.client import PipedriveActivityFieldClient
 from pipedrive_client.activity_type.client import PipedriveActivityTypeClient
+from pipedrive_client.base_client import PipedriveResourceClient
+from pipedrive_client.base_schema import Logger
 from pipedrive_client.billing.client import PipedriveBillingClient
 from pipedrive_client.call_log.client import PipedriveCallLogClient
 from pipedrive_client.channel.client import PipedriveChannelClient
