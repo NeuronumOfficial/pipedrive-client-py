@@ -70,7 +70,24 @@ class PipedriveResourceClient:
                 options["json"] = _strip_none(body)
             request = self._httpx_client.build_request(request.method, request.url, **options)
         self._logger.info(f"{request.method} {request.url.path}")
-        response = self._httpx_client.send(request)
+        response = self._httpx_client.send(
+            request, follow_redirects=False if binary else self._httpx_client.follow_redirects
+        )
+        redirects = 0
+        while binary and response.next_request is not None:
+            next_request = response.next_request
+            if redirects >= self._httpx_client.max_redirects:
+                raise httpx.TooManyRedirects("Exceeded maximum allowed redirects.", request=next_request)
+            previous_url = response.request.url
+            next_url = next_request.url
+            if (previous_url.scheme, previous_url.host, previous_url.port) != (
+                next_url.scheme,
+                next_url.host,
+                next_url.port,
+            ):
+                next_request.headers.pop("X-API-TOKEN", None)
+            response = self._httpx_client.send(next_request, follow_redirects=False)
+            redirects += 1
         response.raise_for_status()
         if binary:
             self._logger.info(f"Completed {request.method} {request.url.path}")

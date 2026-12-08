@@ -80,6 +80,10 @@ upload = client.file.add_file(AddFileRequest(file=("notes.txt", b"hello"), deal_
 content = client.file.download_file(7)  # bytes
 ```
 
+File downloads follow redirects, retaining the API-token header only for
+same-origin redirects. Once removed, the token is not restored on later hops.
+Redirect chains are bounded by the HTTP client's redirect limit.
+
 Operations with required query parameters take the query model as a positional
 argument; otherwise `query=` is keyword-only. The request body is the `data`
 argument, which can be passed positionally. Request models
