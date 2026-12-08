@@ -20,9 +20,7 @@ class PipedriveProjectFieldClient(PipedriveResourceClient):
         return self._send(request, r.AddProjectFieldResponse, body=data)
 
     @apiendpoint(url="/api/v2/projectFields/{field_code}", method="GET")
-    def get_project_field(
-        self, request: httpx.Request, /, field_code: str
-    ) -> r.GetProjectFieldResponse:
+    def get_project_field(self, request: httpx.Request, /, field_code: str) -> r.GetProjectFieldResponse:
         return self._send(request, r.GetProjectFieldResponse)
 
     @apiendpoint(url="/api/v2/projectFields/{field_code}", method="PATCH")

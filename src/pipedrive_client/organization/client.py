@@ -58,9 +58,7 @@ class PipedriveOrganizationClient(PipedriveResourceClient):
         return self._send(request, r.MergeOrganizationsResponse, body=data)
 
     @apiendpoint(url="/api/v1/organizations/{id}/permittedUsers", method="GET")
-    def get_organization_users(
-        self, request: httpx.Request, /, id: int
-    ) -> r.GetOrganizationUsersResponse:
+    def get_organization_users(self, request: httpx.Request, /, id: int) -> r.GetOrganizationUsersResponse:
         return self._send(request, r.GetOrganizationUsersResponse)
 
     @apiendpoint(url="/api/v2/organizations", method="GET")
@@ -76,9 +74,7 @@ class PipedriveOrganizationClient(PipedriveResourceClient):
         return self._send(request, r.AddOrganizationResponse, body=data)
 
     @apiendpoint(url="/api/v2/organizations/{id}", method="DELETE")
-    def delete_organization(
-        self, request: httpx.Request, /, id: int
-    ) -> r.DeleteOrganizationResponse:
+    def delete_organization(self, request: httpx.Request, /, id: int) -> r.DeleteOrganizationResponse:
         return self._send(request, r.DeleteOrganizationResponse)
 
     @apiendpoint(url="/api/v2/organizations/{id}", method="GET")

@@ -36,9 +36,7 @@ def _strip_none(value: Any) -> Any:
 class PipedriveResourceClient:
     _converter: cattr.Converter = converter
 
-    def __init__(
-        self, httpx_client: httpx.Client, logger: Logger, *args, **kwargs
-    ) -> None:
+    def __init__(self, httpx_client: httpx.Client, logger: Logger, *args, **kwargs) -> None:
         self._httpx_client: httpx.Client = httpx_client
         self._logger: Logger = logger
 
@@ -70,9 +68,7 @@ class PipedriveResourceClient:
                 options["data"] = _strip_none(body)
             elif body is not None:
                 options["json"] = _strip_none(body)
-            request = self._httpx_client.build_request(
-                request.method, request.url, **options
-            )
+            request = self._httpx_client.build_request(request.method, request.url, **options)
         self._logger.info(f"{request.method} {request.url.path}")
         response = self._httpx_client.send(request)
         response.raise_for_status()
@@ -98,8 +94,6 @@ class PipedriveResourceClient:
         content_type: str = "application/json",
     ) -> T:
         return self._converter.structure(
-            self._request(
-                request, query=query, body=body, params=params, content_type=content_type
-            ),
+            self._request(request, query=query, body=body, params=params, content_type=content_type),
             response_type,
         )

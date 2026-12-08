@@ -141,9 +141,7 @@ class PipedriveClient:
     def __enter__(self) -> Self:
         if self._httpx_client is not None:
             raise RuntimeError("PipedriveClient is already open")
-        self._httpx_client = httpx.Client(
-            base_url=self._base_url, headers={"X-API-TOKEN": self._api_key}
-        )
+        self._httpx_client = httpx.Client(base_url=self._base_url, headers={"X-API-TOKEN": self._api_key})
         return self
 
     def __exit__(self, *_exc_info: object) -> None:

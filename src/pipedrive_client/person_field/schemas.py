@@ -13,11 +13,14 @@ class DeletePersonFieldsQuery(ModelBase):
 @attr.define(auto_attribs=True, frozen=True, kw_only=True)
 class GetPersonFieldsQuery(ModelBase):
     include_fields: (
-        list[Literal[
-            "ui_visibility",
-            "important_fields",
-            "required_fields",
-        ]] | None
+        list[
+            Literal[
+                "ui_visibility",
+                "important_fields",
+                "required_fields",
+            ]
+        ]
+        | None
     ) = None
     limit: int | None = None
     cursor: str | None = None
@@ -55,26 +58,24 @@ class AddPersonFieldRequestRequiredFields(ModelBase):
 @attr.define(auto_attribs=True, frozen=True, kw_only=True)
 class AddPersonFieldRequest(ModelBase):
     field_name: str
-    field_type: (
-        Literal[
-            "varchar",
-            "text",
-            "double",
-            "phone",
-            "date",
-            "daterange",
-            "time",
-            "timerange",
-            "set",
-            "enum",
-            "varchar_auto",
-            "address",
-            "monetary",
-            "org",
-            "people",
-            "user",
-        ]
-    )
+    field_type: Literal[
+        "varchar",
+        "text",
+        "double",
+        "phone",
+        "date",
+        "daterange",
+        "time",
+        "timerange",
+        "set",
+        "enum",
+        "varchar_auto",
+        "address",
+        "monetary",
+        "org",
+        "people",
+        "user",
+    ]
     options: list[AddPersonFieldRequestOptionsItem] | None = None
     ui_visibility: AddPersonFieldRequestUiVisibility | None = None
     important_fields: AddPersonFieldRequestImportantFields | None = None
@@ -84,11 +85,14 @@ class AddPersonFieldRequest(ModelBase):
 @attr.define(auto_attribs=True, frozen=True, kw_only=True)
 class GetPersonFieldQuery(ModelBase):
     include_fields: (
-        list[Literal[
-            "ui_visibility",
-            "important_fields",
-            "required_fields",
-        ]] | None
+        list[
+            Literal[
+                "ui_visibility",
+                "important_fields",
+                "required_fields",
+            ]
+        ]
+        | None
     ) = None
 
 

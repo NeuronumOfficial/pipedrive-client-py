@@ -21,7 +21,8 @@ class GetFiltersQuery(ModelBase):
             "products",
             "activity",
             "projects",
-        ] | None
+        ]
+        | None
     ) = None
 
 

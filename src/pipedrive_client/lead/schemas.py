@@ -58,7 +58,8 @@ class GetArchivedLeadsQuery(ModelBase):
             "next_activity_id",
             "add_time",
             "update_time",
-        ] | None
+        ]
+        | None
     ) = None
 
 

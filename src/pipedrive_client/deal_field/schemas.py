@@ -13,11 +13,14 @@ class DeleteDealFieldsQuery(ModelBase):
 @attr.define(auto_attribs=True, frozen=True, kw_only=True)
 class GetDealFieldsQuery(ModelBase):
     include_fields: (
-        list[Literal[
-            "ui_visibility",
-            "important_fields",
-            "required_fields",
-        ]] | None
+        list[
+            Literal[
+                "ui_visibility",
+                "important_fields",
+                "required_fields",
+            ]
+        ]
+        | None
     ) = None
     limit: int | None = None
     cursor: str | None = None
@@ -58,26 +61,24 @@ class AddDealFieldRequestRequiredFields(ModelBase):
 @attr.define(auto_attribs=True, frozen=True, kw_only=True)
 class AddDealFieldRequest(ModelBase):
     field_name: str
-    field_type: (
-        Literal[
-            "varchar",
-            "text",
-            "double",
-            "phone",
-            "date",
-            "daterange",
-            "time",
-            "timerange",
-            "set",
-            "enum",
-            "varchar_auto",
-            "address",
-            "monetary",
-            "org",
-            "people",
-            "user",
-        ]
-    )
+    field_type: Literal[
+        "varchar",
+        "text",
+        "double",
+        "phone",
+        "date",
+        "daterange",
+        "time",
+        "timerange",
+        "set",
+        "enum",
+        "varchar_auto",
+        "address",
+        "monetary",
+        "org",
+        "people",
+        "user",
+    ]
     options: list[AddDealFieldRequestOptionsItem] | None = None
     ui_visibility: AddDealFieldRequestUiVisibility | None = None
     important_fields: AddDealFieldRequestImportantFields | None = None
@@ -88,11 +89,14 @@ class AddDealFieldRequest(ModelBase):
 @attr.define(auto_attribs=True, frozen=True, kw_only=True)
 class GetDealFieldQuery(ModelBase):
     include_fields: (
-        list[Literal[
-            "ui_visibility",
-            "important_fields",
-            "required_fields",
-        ]] | None
+        list[
+            Literal[
+                "ui_visibility",
+                "important_fields",
+                "required_fields",
+            ]
+        ]
+        | None
     ) = None
 
 

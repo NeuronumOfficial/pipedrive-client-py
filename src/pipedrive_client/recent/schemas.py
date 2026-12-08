@@ -22,7 +22,8 @@ class GetRecentsQuery(ModelBase):
             "product",
             "stage",
             "user",
-        ] | None
+        ]
+        | None
     ) = None
     start: int | None = None
     limit: int | None = None

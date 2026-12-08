@@ -42,7 +42,8 @@ class AddDealProductRequest(ModelBase):
             "quarterly",
             "monthly",
             "weekly",
-        ] | None
+        ]
+        | None
     ) = None
     billing_frequency_cycles: int | None = None
     billing_start_date: str | None = None
@@ -73,7 +74,8 @@ class UpdateDealProductRequest(ModelBase):
             "quarterly",
             "monthly",
             "weekly",
-        ] | None
+        ]
+        | None
     ) = None
     billing_frequency_cycles: int | None = None
     billing_start_date: str | None = None

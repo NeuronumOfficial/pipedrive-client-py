@@ -36,26 +36,24 @@ class AddProjectFieldRequestRequiredFields(ModelBase):
 @attr.define(auto_attribs=True, frozen=True, kw_only=True)
 class AddProjectFieldRequest(ModelBase):
     field_name: str
-    field_type: (
-        Literal[
-            "varchar",
-            "text",
-            "double",
-            "phone",
-            "date",
-            "daterange",
-            "time",
-            "timerange",
-            "set",
-            "enum",
-            "varchar_auto",
-            "address",
-            "monetary",
-            "org",
-            "people",
-            "user",
-        ]
-    )
+    field_type: Literal[
+        "varchar",
+        "text",
+        "double",
+        "phone",
+        "date",
+        "daterange",
+        "time",
+        "timerange",
+        "set",
+        "enum",
+        "varchar_auto",
+        "address",
+        "monetary",
+        "org",
+        "people",
+        "user",
+    ]
     options: list[AddProjectFieldRequestOptionsItem] | None = None
     ui_visibility: AddProjectFieldRequestUiVisibility | None = None
     important_fields: AddProjectFieldRequestImportantFields | None = None

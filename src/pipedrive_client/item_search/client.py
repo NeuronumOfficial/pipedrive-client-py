@@ -8,9 +8,7 @@ from pipedrive_client.item_search import schemas as s
 
 class PipedriveItemSearchClient(PipedriveResourceClient):
     @apiendpoint(url="/api/v2/itemSearch", method="GET")
-    def search_item(
-        self, request: httpx.Request, /, query: s.SearchItemQuery
-    ) -> r.SearchItemResponse:
+    def search_item(self, request: httpx.Request, /, query: s.SearchItemQuery) -> r.SearchItemResponse:
         return self._send(request, r.SearchItemResponse, query=query)
 
     @apiendpoint(url="/api/v2/itemSearch/field", method="GET")

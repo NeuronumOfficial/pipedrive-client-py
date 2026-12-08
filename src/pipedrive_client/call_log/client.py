@@ -8,9 +8,7 @@ from pipedrive_client.decorators import apiendpoint
 
 class PipedriveCallLogClient(PipedriveResourceClient):
     @apiendpoint(url="/api/v1/callLogs", method="POST")
-    def add_call_log(
-        self, request: httpx.Request, /, data: s.AddCallLogRequest
-    ) -> r.AddCallLogResponse:
+    def add_call_log(self, request: httpx.Request, /, data: s.AddCallLogRequest) -> r.AddCallLogResponse:
         return self._send(request, r.AddCallLogResponse, body=data)
 
     @apiendpoint(url="/api/v1/callLogs", method="GET")

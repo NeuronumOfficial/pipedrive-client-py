@@ -12,9 +12,7 @@ class PipedriveWebhookClient(PipedriveResourceClient):
         return self._send(request, r.GetWebhooksResponse)
 
     @apiendpoint(url="/api/v1/webhooks", method="POST")
-    def add_webhook(
-        self, request: httpx.Request, /, data: s.AddWebhookRequest
-    ) -> r.AddWebhookResponse:
+    def add_webhook(self, request: httpx.Request, /, data: s.AddWebhookRequest) -> r.AddWebhookResponse:
         return self._send(request, r.AddWebhookResponse, body=data)
 
     @apiendpoint(url="/api/v1/webhooks/{id}", method="DELETE")

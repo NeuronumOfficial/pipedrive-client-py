@@ -36,9 +36,7 @@ class PipedriveUserClient(PipedriveResourceClient):
         return self._send(request, r.UpdateUserResponse, body=data)
 
     @apiendpoint(url="/api/v1/users/{id}/permissions", method="GET")
-    def get_user_permissions(
-        self, request: httpx.Request, /, id: int
-    ) -> r.GetUserPermissionsResponse:
+    def get_user_permissions(self, request: httpx.Request, /, id: int) -> r.GetUserPermissionsResponse:
         return self._send(request, r.GetUserPermissionsResponse)
 
     @apiendpoint(url="/api/v1/users/{id}/roleAssignments", method="GET")
@@ -53,9 +51,7 @@ class PipedriveUserClient(PipedriveResourceClient):
         return self._send(request, r.GetUserRoleAssignmentsResponse, query=query)
 
     @apiendpoint(url="/api/v1/users/{id}/roleSettings", method="GET")
-    def get_user_role_settings(
-        self, request: httpx.Request, /, id: int
-    ) -> r.GetUserRoleSettingsResponse:
+    def get_user_role_settings(self, request: httpx.Request, /, id: int) -> r.GetUserRoleSettingsResponse:
         return self._send(request, r.GetUserRoleSettingsResponse)
 
     @apiendpoint(url="/api/v2/users/{id}/followers", method="GET")

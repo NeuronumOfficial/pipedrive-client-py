@@ -43,7 +43,5 @@ class PipedriveMailboxClient(PipedriveResourceClient):
         )
 
     @apiendpoint(url="/api/v1/mailbox/mailThreads/{id}/mailMessages", method="GET")
-    def get_mail_thread_messages(
-        self, request: httpx.Request, /, id: int
-    ) -> r.GetMailThreadMessagesResponse:
+    def get_mail_thread_messages(self, request: httpx.Request, /, id: int) -> r.GetMailThreadMessagesResponse:
         return self._send(request, r.GetMailThreadMessagesResponse)

@@ -22,19 +22,13 @@ def apiendpoint(*, url: str, method: str = "GET"):
     ) -> Callable[Concatenate[_Client, _Params], _Result]:
         internal_signature = signature(func)
         parameters = list(internal_signature.parameters.values())
-        public_signature = internal_signature.replace(
-            parameters=[parameters[0], *parameters[2:]]
-        )
+        public_signature = internal_signature.replace(parameters=[parameters[0], *parameters[2:]])
 
         @wraps(func)
-        def wrapper(
-            self: _Client, /, *args: _Params.args, **kwargs: _Params.kwargs
-        ) -> _Result:
+        def wrapper(self: _Client, /, *args: _Params.args, **kwargs: _Params.kwargs) -> _Result:
             bound = public_signature.bind(self, *args, **kwargs)
             bound.apply_defaults()
-            request = self._httpx_client.build_request(
-                method, url.format(**bound.arguments)
-            )
+            request = self._httpx_client.build_request(method, url.format(**bound.arguments))
             return func(self, request, *args, **kwargs)
 
         wrapper.__signature__ = public_signature

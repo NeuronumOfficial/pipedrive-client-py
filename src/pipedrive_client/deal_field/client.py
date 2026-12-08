@@ -43,9 +43,7 @@ class PipedriveDealFieldClient(PipedriveResourceClient):
         return self._send(request, r.UpdateDealFieldResponse, body=data)
 
     @apiendpoint(url="/api/v2/dealFields/{field_code}", method="DELETE")
-    def delete_deal_field(
-        self, request: httpx.Request, /, field_code: str
-    ) -> r.DeleteDealFieldResponse:
+    def delete_deal_field(self, request: httpx.Request, /, field_code: str) -> r.DeleteDealFieldResponse:
         return self._send(request, r.DeleteDealFieldResponse)
 
     @apiendpoint(url="/api/v2/dealFields/{field_code}/options", method="POST")

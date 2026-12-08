@@ -36,15 +36,13 @@ AddRoleAssignmentRequest = DeleteRoleAssignmentRequest
 
 @attr.define(auto_attribs=True, frozen=True, kw_only=True)
 class AddOrUpdateRoleSettingRequest(ModelBase):
-    setting_key: (
-        Literal[
-            "deal_default_visibility",
-            "lead_default_visibility",
-            "org_default_visibility",
-            "person_default_visibility",
-            "product_default_visibility",
-        ]
-    )
+    setting_key: Literal[
+        "deal_default_visibility",
+        "lead_default_visibility",
+        "org_default_visibility",
+        "person_default_visibility",
+        "product_default_visibility",
+    ]
     value: Literal[1, 3, 5, 7]
 
 

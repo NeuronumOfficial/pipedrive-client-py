@@ -18,9 +18,7 @@ class PipedriveActivityTypeClient(PipedriveResourceClient):
         return self._send(request, r.AddActivityTypeResponse, body=data)
 
     @apiendpoint(url="/api/v1/activityTypes/{id}", method="DELETE")
-    def delete_activity_type(
-        self, request: httpx.Request, /, id: int
-    ) -> r.DeleteActivityTypeResponse:
+    def delete_activity_type(self, request: httpx.Request, /, id: int) -> r.DeleteActivityTypeResponse:
         return self._send(request, r.DeleteActivityTypeResponse)
 
     @apiendpoint(url="/api/v1/activityTypes/{id}", method="PUT")

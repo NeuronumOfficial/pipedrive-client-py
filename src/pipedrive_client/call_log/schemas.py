@@ -7,16 +7,14 @@ from pipedrive_client.base_schema import FileContent, ModelBase
 
 @attr.define(auto_attribs=True, frozen=True, kw_only=True)
 class AddCallLogRequest(ModelBase):
-    outcome: (
-        Literal[
-            "connected",
-            "no_answer",
-            "left_message",
-            "left_voicemail",
-            "wrong_number",
-            "busy",
-        ]
-    )
+    outcome: Literal[
+        "connected",
+        "no_answer",
+        "left_message",
+        "left_voicemail",
+        "wrong_number",
+        "busy",
+    ]
     to_phone_number: str
     start_time: str
     end_time: str

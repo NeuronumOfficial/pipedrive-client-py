@@ -12,9 +12,9 @@ class GetPipelineConversionStatisticsResponseDataStageConversionsItem(ModelBase)
 
 @attr.define(auto_attribs=True, frozen=True, kw_only=True)
 class GetPipelineConversionStatisticsResponseData(ModelBase):
-    stage_conversions: (
-        tuple[GetPipelineConversionStatisticsResponseDataStageConversionsItem, ...] | None
-    ) = None
+    stage_conversions: tuple[GetPipelineConversionStatisticsResponseDataStageConversionsItem, ...] | None = (
+        None
+    )
     won_conversion: int | None = None
     lost_conversion: int | None = None
 
@@ -131,9 +131,7 @@ class GetPipelineMovementStatisticsResponseDataNewDeals(ModelBase):
     count: int | None = None
     deals_ids: tuple[int, ...] | None = None
     values: GetPipelineMovementStatisticsResponseDataNewDealsValues | None = None
-    formatted_values: (
-        GetPipelineMovementStatisticsResponseDataNewDealsFormattedValues | None
-    ) = None
+    formatted_values: GetPipelineMovementStatisticsResponseDataNewDealsFormattedValues | None = None
 
 
 @attr.define(auto_attribs=True, frozen=True, kw_only=True)
@@ -145,16 +143,12 @@ class GetPipelineMovementStatisticsResponseDataAverageAgeInDaysByStagesItem(Mode
 @attr.define(auto_attribs=True, frozen=True, kw_only=True)
 class GetPipelineMovementStatisticsResponseDataAverageAgeInDays(ModelBase):
     across_all_stages: int | None = None
-    by_stages: (
-        tuple[GetPipelineMovementStatisticsResponseDataAverageAgeInDaysByStagesItem, ...] | None
-    ) = None
+    by_stages: tuple[GetPipelineMovementStatisticsResponseDataAverageAgeInDaysByStagesItem, ...] | None = None
 
 
 @attr.define(auto_attribs=True, frozen=True, kw_only=True)
 class GetPipelineMovementStatisticsResponseData(ModelBase):
-    movements_between_stages: (
-        GetPipelineMovementStatisticsResponseDataMovementsBetweenStages | None
-    ) = None
+    movements_between_stages: GetPipelineMovementStatisticsResponseDataMovementsBetweenStages | None = None
     new_deals: GetPipelineMovementStatisticsResponseDataNewDeals | None = None
     deals_left_open: GetPipelineMovementStatisticsResponseDataNewDeals | None = None
     won_deals: GetPipelineMovementStatisticsResponseDataNewDeals | None = None

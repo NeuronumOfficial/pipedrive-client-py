@@ -33,9 +33,7 @@ class PipedrivePipelineClient(PipedriveResourceClient):
         return self._send(request, r.GetPipelinesResponse, query=query)
 
     @apiendpoint(url="/api/v2/pipelines", method="POST")
-    def add_pipeline(
-        self, request: httpx.Request, /, data: s.AddPipelineRequest
-    ) -> r.AddPipelineResponse:
+    def add_pipeline(self, request: httpx.Request, /, data: s.AddPipelineRequest) -> r.AddPipelineResponse:
         return self._send(request, r.AddPipelineResponse, body=data)
 
     @apiendpoint(url="/api/v2/pipelines/{id}", method="DELETE")

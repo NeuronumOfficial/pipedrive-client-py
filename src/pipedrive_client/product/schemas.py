@@ -62,7 +62,8 @@ class AddProductRequest(ModelBase):
             "quarterly",
             "monthly",
             "weekly",
-        ] | None
+        ]
+        | None
     ) = None
     billing_frequency_cycles: int | None = None
 
@@ -112,7 +113,8 @@ class UpdateProductRequest(ModelBase):
             "quarterly",
             "monthly",
             "weekly",
-        ] | None
+        ]
+        | None
     ) = None
     billing_frequency_cycles: int | None = None
 

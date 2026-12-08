@@ -16,7 +16,8 @@ class GetPermissionSetsQuery(ModelBase):
             "account_settings",
             "partnership",
             "nova",
-        ] | None
+        ]
+        | None
     ) = None
 
 

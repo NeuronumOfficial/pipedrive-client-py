@@ -47,9 +47,7 @@ class PipedrivePersonClient(PipedriveResourceClient):
         return self._send(request, r.GetPersonUsersResponse)
 
     @apiendpoint(url="/api/v1/persons/{id}/picture", method="DELETE")
-    def delete_person_picture(
-        self, request: httpx.Request, /, id: int
-    ) -> r.DeletePersonPictureResponse:
+    def delete_person_picture(self, request: httpx.Request, /, id: int) -> r.DeletePersonPictureResponse:
         return self._send(request, r.DeletePersonPictureResponse)
 
     @apiendpoint(url="/api/v1/persons/{id}/picture", method="POST")

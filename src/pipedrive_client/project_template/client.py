@@ -14,7 +14,5 @@ class PipedriveProjectTemplateClient(PipedriveResourceClient):
         return self._send(request, r.GetProjectTemplatesResponse, query=query)
 
     @apiendpoint(url="/api/v2/projectTemplates/{id}", method="GET")
-    def get_project_template(
-        self, request: httpx.Request, /, id: int
-    ) -> r.GetProjectTemplateResponse:
+    def get_project_template(self, request: httpx.Request, /, id: int) -> r.GetProjectTemplateResponse:
         return self._send(request, r.GetProjectTemplateResponse)

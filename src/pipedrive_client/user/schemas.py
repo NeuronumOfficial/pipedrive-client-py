@@ -7,17 +7,15 @@ from pipedrive_client.base_schema import ModelBase
 
 @attr.define(auto_attribs=True, frozen=True, kw_only=True)
 class UserAccess(ModelBase):
-    app: (
-        Literal[
-            "global",
-            "sales",
-            "campaigns",
-            "projects",
-            "account_settings",
-            "partnership",
-            "nova",
-        ]
-    )
+    app: Literal[
+        "global",
+        "sales",
+        "campaigns",
+        "projects",
+        "account_settings",
+        "partnership",
+        "nova",
+    ]
     admin: bool | None = None
     permission_set_id: str | None = None
 

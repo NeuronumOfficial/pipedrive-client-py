@@ -30,7 +30,5 @@ class PipedriveProjectPhaseClient(PipedriveResourceClient):
         return self._send(request, r.UpdateProjectPhaseResponse, body=data)
 
     @apiendpoint(url="/api/v2/phases/{id}", method="DELETE")
-    def delete_project_phase(
-        self, request: httpx.Request, /, id: int
-    ) -> r.DeleteProjectPhaseResponse:
+    def delete_project_phase(self, request: httpx.Request, /, id: int) -> r.DeleteProjectPhaseResponse:
         return self._send(request, r.DeleteProjectPhaseResponse)

@@ -9,21 +9,19 @@ from pipedrive_client.base_schema import ModelBase
 class AddWebhookRequest(ModelBase):
     subscription_url: str
     event_action: Literal["create", "change", "delete", "*"]
-    event_object: (
-        Literal[
-            "activity",
-            "deal",
-            "lead",
-            "note",
-            "organization",
-            "person",
-            "pipeline",
-            "product",
-            "stage",
-            "user",
-            "*",
-        ]
-    )
+    event_object: Literal[
+        "activity",
+        "deal",
+        "lead",
+        "note",
+        "organization",
+        "person",
+        "pipeline",
+        "product",
+        "stage",
+        "user",
+        "*",
+    ]
     name: str
     user_id: int | None = None
     http_auth_user: str | None = None

@@ -24,7 +24,8 @@ class GetGoalsQuery(ModelBase):
             "activities_completed",
             "activities_added",
             "deals_started",
-        ] | None
+        ]
+        | None
     ) = None
     title: str | None = None
     is_active: bool | None = None

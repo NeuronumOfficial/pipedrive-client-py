@@ -13,11 +13,14 @@ class DeleteOrganizationFieldsQuery(ModelBase):
 @attr.define(auto_attribs=True, frozen=True, kw_only=True)
 class GetOrganizationFieldsQuery(ModelBase):
     include_fields: (
-        list[Literal[
-            "ui_visibility",
-            "important_fields",
-            "required_fields",
-        ]] | None
+        list[
+            Literal[
+                "ui_visibility",
+                "important_fields",
+                "required_fields",
+            ]
+        ]
+        | None
     ) = None
     limit: int | None = None
     cursor: str | None = None
@@ -38,12 +41,8 @@ class AddOrganizationFieldRequestUiVisibilityShowInAddDealDialog(ModelBase):
 class AddOrganizationFieldRequestUiVisibility(ModelBase):
     add_visible_flag: bool | None = None
     details_visible_flag: bool | None = None
-    show_in_add_deal_dialog: (
-        AddOrganizationFieldRequestUiVisibilityShowInAddDealDialog | None
-    ) = None
-    show_in_add_person_dialog: (
-        AddOrganizationFieldRequestUiVisibilityShowInAddDealDialog | None
-    ) = None
+    show_in_add_deal_dialog: AddOrganizationFieldRequestUiVisibilityShowInAddDealDialog | None = None
+    show_in_add_person_dialog: AddOrganizationFieldRequestUiVisibilityShowInAddDealDialog | None = None
 
 
 @attr.define(auto_attribs=True, frozen=True, kw_only=True)
@@ -60,26 +59,24 @@ class AddOrganizationFieldRequestRequiredFields(ModelBase):
 @attr.define(auto_attribs=True, frozen=True, kw_only=True)
 class AddOrganizationFieldRequest(ModelBase):
     field_name: str
-    field_type: (
-        Literal[
-            "varchar",
-            "text",
-            "double",
-            "phone",
-            "date",
-            "daterange",
-            "time",
-            "timerange",
-            "set",
-            "enum",
-            "varchar_auto",
-            "address",
-            "monetary",
-            "org",
-            "people",
-            "user",
-        ]
-    )
+    field_type: Literal[
+        "varchar",
+        "text",
+        "double",
+        "phone",
+        "date",
+        "daterange",
+        "time",
+        "timerange",
+        "set",
+        "enum",
+        "varchar_auto",
+        "address",
+        "monetary",
+        "org",
+        "people",
+        "user",
+    ]
     options: list[AddOrganizationFieldRequestOptionsItem] | None = None
     ui_visibility: AddOrganizationFieldRequestUiVisibility | None = None
     important_fields: AddOrganizationFieldRequestImportantFields | None = None
@@ -89,11 +86,14 @@ class AddOrganizationFieldRequest(ModelBase):
 @attr.define(auto_attribs=True, frozen=True, kw_only=True)
 class GetOrganizationFieldQuery(ModelBase):
     include_fields: (
-        list[Literal[
-            "ui_visibility",
-            "important_fields",
-            "required_fields",
-        ]] | None
+        list[
+            Literal[
+                "ui_visibility",
+                "important_fields",
+                "required_fields",
+            ]
+        ]
+        | None
     ) = None
 
 

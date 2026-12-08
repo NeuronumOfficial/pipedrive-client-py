@@ -39,9 +39,7 @@ class PipedriveDealClient(PipedriveResourceClient):
         return self._send(request, r.DealsResponse, query=query)
 
     @apiendpoint(url="/api/v2/deals/{id}", method="GET")
-    def get_deal(
-        self, request: httpx.Request, /, id: int, *, query: DealDetailQuery | None = None
-    ) -> Deal:
+    def get_deal(self, request: httpx.Request, /, id: int, *, query: DealDetailQuery | None = None) -> Deal:
         return r.converter.structure(self._request(request, query=query)["data"], Deal)
 
     @apiendpoint(url="/api/v2/deals", method="POST")
@@ -109,9 +107,7 @@ class PipedriveDealClient(PipedriveResourceClient):
         return self._send(request, r.ApiResponse[tuple[r.ParticipantChange, ...] | None], query=query)
 
     @apiendpoint(url="/api/v1/deals/{id}/permittedUsers", method="GET")
-    def get_deal_users(
-        self, request: httpx.Request, /, id: int
-    ) -> r.ApiResponse[tuple[int, ...]]:
+    def get_deal_users(self, request: httpx.Request, /, id: int) -> r.ApiResponse[tuple[int, ...]]:
         return self._send(request, r.ApiResponse[tuple[int, ...]])
 
     @apiendpoint(url="/api/v2/deals/archived", method="GET")
@@ -128,9 +124,7 @@ class PipedriveDealClient(PipedriveResourceClient):
             message = "Search term must contain at least 2 characters (1 for exact matches)"
             self._logger.error(message)
             raise ValueError(message)
-        return self._send(
-            request, r.ApiResponse[r.SearchResults], query=query, params={"term": term}
-        )
+        return self._send(request, r.ApiResponse[r.SearchResults], query=query, params={"term": term})
 
     @apiendpoint(url="/api/v1/deals/summary", method="GET")
     def get_deals_summary(
@@ -159,9 +153,7 @@ class PipedriveDealClient(PipedriveResourceClient):
         return self._send(request, r.ApiResponse[r.TimelinePeriod], query=query)
 
     @apiendpoint(url="/api/v2/deals/{id}/convert/lead", method="POST")
-    def convert_deal_to_lead(
-        self, request: httpx.Request, /, id: int
-    ) -> r.ApiResponse[r.Conversion]:
+    def convert_deal_to_lead(self, request: httpx.Request, /, id: int) -> r.ApiResponse[r.Conversion]:
         return self._send(request, r.ApiResponse[r.Conversion])
 
     @apiendpoint(url="/api/v2/deals/{id}/discounts", method="POST")
@@ -171,9 +163,7 @@ class PipedriveDealClient(PipedriveResourceClient):
         return self._send(request, r.ApiResponse[r.Discount], body=discount_data)
 
     @apiendpoint(url="/api/v1/deals/{id}/duplicate", method="POST")
-    def duplicate_deal(
-        self, request: httpx.Request, /, id: int
-    ) -> r.ApiResponse[r.LegacyDeal]:
+    def duplicate_deal(self, request: httpx.Request, /, id: int) -> r.ApiResponse[r.LegacyDeal]:
         return self._send(request, r.ApiResponse[r.LegacyDeal])
 
     @apiendpoint(url="/api/v2/deals/{id}/followers", method="POST")
@@ -195,9 +185,7 @@ class PipedriveDealClient(PipedriveResourceClient):
         return self._send(request, r.ApiResponse[r.LegacyDeal], body={"merge_with_id": merge_with_id})
 
     @apiendpoint(url="/api/v2/deals/{id}", method="PATCH")
-    def update_deal(
-        self, request: httpx.Request, /, id: int, deal_data: UpdateDeal
-    ) -> r.ApiResponse[Deal]:
+    def update_deal(self, request: httpx.Request, /, id: int, deal_data: UpdateDeal) -> r.ApiResponse[Deal]:
         if deal_data.is_deleted not in (None, False):
             message = "is_deleted may only be false when restoring a deal"
             self._logger.error(message)
@@ -206,15 +194,12 @@ class PipedriveDealClient(PipedriveResourceClient):
 
     @apiendpoint(url="/api/v2/deals/{id}/discounts/{discount_id}", method="PATCH")
     def update_deal_discount(
-        self, request: httpx.Request, /, id: int, discount_id: str,
-        discount_data: UpdateDiscount
+        self, request: httpx.Request, /, id: int, discount_id: str, discount_data: UpdateDiscount
     ) -> r.ApiResponse[r.Discount]:
         return self._send(request, r.ApiResponse[r.Discount], body=discount_data)
 
     @apiendpoint(url="/api/v2/deals/{id}", method="DELETE")
-    def delete_deal(
-        self, request: httpx.Request, /, id: int
-    ) -> r.ApiResponse[r.DeletedItem]:
+    def delete_deal(self, request: httpx.Request, /, id: int) -> r.ApiResponse[r.DeletedItem]:
         return self._send(request, r.ApiResponse[r.DeletedItem])
 
     @apiendpoint(url="/api/v2/deals/{id}/discounts/{discount_id}", method="DELETE")

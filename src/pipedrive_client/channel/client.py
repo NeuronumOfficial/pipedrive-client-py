@@ -8,9 +8,7 @@ from pipedrive_client.decorators import apiendpoint
 
 class PipedriveChannelClient(PipedriveResourceClient):
     @apiendpoint(url="/api/v1/channels", method="POST")
-    def add_channel(
-        self, request: httpx.Request, /, data: s.AddChannelRequest
-    ) -> r.AddChannelResponse:
+    def add_channel(self, request: httpx.Request, /, data: s.AddChannelRequest) -> r.AddChannelResponse:
         """Deprecated by Pipedrive."""
         return self._send(request, r.AddChannelResponse, body=data)
 

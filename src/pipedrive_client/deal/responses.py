@@ -502,22 +502,16 @@ def _structure_scalar(value: Any, union_type: Any) -> Any:
     return value
 
 
-converter.register_structure_hook(
-    int | User | None, _structure_user_id
-)
+converter.register_structure_hook(int | User | None, _structure_user_id)
 converter.register_structure_hook(int | str, _structure_scalar)
 converter.register_structure_hook(str | bool, _structure_scalar)
 converter.register_structure_hook(
     MailMessage,
-    cattr.gen.make_dict_structure_fn(
-        MailMessage, converter, from_=cattr.gen.override(rename="from")
-    ),
+    cattr.gen.make_dict_structure_fn(MailMessage, converter, from_=cattr.gen.override(rename="from")),
 )
 converter.register_structure_hook(
     RelatedObjects,
-    cattr.gen.make_dict_structure_fn(
-        RelatedObjects, converter, all_of=cattr.gen.override(rename="allOf")
-    ),
+    cattr.gen.make_dict_structure_fn(RelatedObjects, converter, all_of=cattr.gen.override(rename="allOf")),
 )
 
 DealsResponse = ApiResponse[tuple[Deal, ...]]

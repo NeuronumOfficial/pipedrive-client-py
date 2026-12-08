@@ -43,9 +43,7 @@ class PipedrivePersonFieldClient(PipedriveResourceClient):
         return self._send(request, r.UpdatePersonFieldResponse, body=data)
 
     @apiendpoint(url="/api/v2/personFields/{field_code}", method="DELETE")
-    def delete_person_field(
-        self, request: httpx.Request, /, field_code: str
-    ) -> r.DeletePersonFieldResponse:
+    def delete_person_field(self, request: httpx.Request, /, field_code: str) -> r.DeletePersonFieldResponse:
         return self._send(request, r.DeletePersonFieldResponse)
 
     @apiendpoint(url="/api/v2/personFields/{field_code}/options", method="POST")

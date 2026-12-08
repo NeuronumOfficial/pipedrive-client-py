@@ -44,9 +44,7 @@ class PipedriveNoteClient(PipedriveResourceClient):
         return self._send(request, r.AddNoteCommentResponse, body=data)
 
     @apiendpoint(url="/api/v1/notes/{id}/comments/{comment_id}", method="GET")
-    def get_comment(
-        self, request: httpx.Request, /, id: int, comment_id: str
-    ) -> r.GetCommentResponse:
+    def get_comment(self, request: httpx.Request, /, id: int, comment_id: str) -> r.GetCommentResponse:
         return self._send(request, r.GetCommentResponse)
 
     @apiendpoint(url="/api/v1/notes/{id}/comments/{comment_id}", method="PUT")
@@ -61,7 +59,5 @@ class PipedriveNoteClient(PipedriveResourceClient):
         return self._send(request, r.UpdateCommentForNoteResponse, body=data)
 
     @apiendpoint(url="/api/v1/notes/{id}/comments/{comment_id}", method="DELETE")
-    def delete_comment(
-        self, request: httpx.Request, /, id: int, comment_id: str
-    ) -> r.DeleteCommentResponse:
+    def delete_comment(self, request: httpx.Request, /, id: int, comment_id: str) -> r.DeleteCommentResponse:
         return self._send(request, r.DeleteCommentResponse)

@@ -28,7 +28,5 @@ class PipedriveProjectBoardClient(PipedriveResourceClient):
         return self._send(request, r.UpdateProjectBoardResponse, body=data)
 
     @apiendpoint(url="/api/v2/boards/{id}", method="DELETE")
-    def delete_project_board(
-        self, request: httpx.Request, /, id: int
-    ) -> r.DeleteProjectBoardResponse:
+    def delete_project_board(self, request: httpx.Request, /, id: int) -> r.DeleteProjectBoardResponse:
         return self._send(request, r.DeleteProjectBoardResponse)

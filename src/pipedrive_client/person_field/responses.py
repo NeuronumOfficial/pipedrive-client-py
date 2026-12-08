@@ -42,9 +42,7 @@ class GetPersonFieldsResponseDataItemUiVisibilityShowInAddDealDialog(ModelBase):
 class GetPersonFieldsResponseDataItemUiVisibility(ModelBase):
     add_visible_flag: bool | None = None
     details_visible_flag: bool | None = None
-    show_in_add_deal_dialog: (
-        GetPersonFieldsResponseDataItemUiVisibilityShowInAddDealDialog | None
-    ) = None
+    show_in_add_deal_dialog: GetPersonFieldsResponseDataItemUiVisibilityShowInAddDealDialog | None = None
 
 
 @attr.define(auto_attribs=True, frozen=True, kw_only=True)

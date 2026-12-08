@@ -42,9 +42,7 @@ class PipedriveLeadClient(PipedriveResourceClient):
         return self._send(request, r.GetLeadUsersResponse)
 
     @apiendpoint(url="/api/v2/leads/search", method="GET")
-    def search_leads(
-        self, request: httpx.Request, /, query: s.SearchLeadsQuery
-    ) -> r.SearchLeadsResponse:
+    def search_leads(self, request: httpx.Request, /, query: s.SearchLeadsQuery) -> r.SearchLeadsResponse:
         return self._send(request, r.SearchLeadsResponse, query=query)
 
     @apiendpoint(url="/api/v2/leads/{id}/convert/deal", method="POST")

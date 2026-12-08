@@ -30,9 +30,7 @@ class PipedriveProductClient(PipedriveResourceClient):
         return self._send(request, r.GetProductsResponse, query=query)
 
     @apiendpoint(url="/api/v2/products", method="POST")
-    def add_product(
-        self, request: httpx.Request, /, data: s.AddProductRequest
-    ) -> r.AddProductResponse:
+    def add_product(self, request: httpx.Request, /, data: s.AddProductRequest) -> r.AddProductResponse:
         return self._send(request, r.AddProductResponse, body=data)
 
     @apiendpoint(url="/api/v2/products/{id}/followers", method="GET")
@@ -154,7 +152,5 @@ class PipedriveProductClient(PipedriveResourceClient):
         )
 
     @apiendpoint(url="/api/v2/products/{id}/images", method="DELETE")
-    def delete_product_image(
-        self, request: httpx.Request, /, id: int
-    ) -> r.DeleteProductImageResponse:
+    def delete_product_image(self, request: httpx.Request, /, id: int) -> r.DeleteProductImageResponse:
         return self._send(request, r.DeleteProductImageResponse)

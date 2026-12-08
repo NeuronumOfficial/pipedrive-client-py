@@ -89,9 +89,7 @@ class NewDiscount(ModelBase):
 @attr.define(auto_attribs=True, frozen=True, kw_only=True)
 class UpdateDiscount(ModelBase):
     description: str | None = None
-    amount: float | None = attr.field(
-        default=None, validator=attr.validators.optional(attr.validators.gt(0))
-    )
+    amount: float | None = attr.field(default=None, validator=attr.validators.optional(attr.validators.gt(0)))
     type: Literal["percentage", "amount"] | None = attr.field(
         default=None,
         validator=attr.validators.optional(attr.validators.in_(("percentage", "amount"))),

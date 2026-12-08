@@ -31,26 +31,24 @@ class AddProductFieldRequestUiVisibility(ModelBase):
 @attr.define(auto_attribs=True, frozen=True, kw_only=True)
 class AddProductFieldRequest(ModelBase):
     field_name: str
-    field_type: (
-        Literal[
-            "varchar",
-            "text",
-            "double",
-            "phone",
-            "date",
-            "daterange",
-            "time",
-            "timerange",
-            "set",
-            "enum",
-            "varchar_auto",
-            "address",
-            "monetary",
-            "org",
-            "people",
-            "user",
-        ]
-    )
+    field_type: Literal[
+        "varchar",
+        "text",
+        "double",
+        "phone",
+        "date",
+        "daterange",
+        "time",
+        "timerange",
+        "set",
+        "enum",
+        "varchar_auto",
+        "address",
+        "monetary",
+        "org",
+        "people",
+        "user",
+    ]
     options: list[AddProductFieldRequestOptionsItem] | None = None
     ui_visibility: AddProductFieldRequestUiVisibility | None = None
 

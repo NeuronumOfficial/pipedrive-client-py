@@ -29,9 +29,7 @@ class GetActivityFieldsResponseDataItemUiVisibilityShowInActivityTypes(ModelBase
 class GetActivityFieldsResponseDataItemUiVisibility(ModelBase):
     add_visible_flag: bool | None = None
     details_visible_flag: bool | None = None
-    show_in_activity_types: (
-        GetActivityFieldsResponseDataItemUiVisibilityShowInActivityTypes | None
-    ) = None
+    show_in_activity_types: GetActivityFieldsResponseDataItemUiVisibilityShowInActivityTypes | None = None
 
 
 @attr.define(auto_attribs=True, frozen=True, kw_only=True)

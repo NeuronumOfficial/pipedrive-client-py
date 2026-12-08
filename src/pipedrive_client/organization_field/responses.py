@@ -45,12 +45,12 @@ class GetOrganizationFieldsResponseDataItemUiVisibility(ModelBase):
     org_detail_visible_flag: bool | None = None
     person_detail_visible_flag: bool | None = None
     deal_detail_visible_flag: bool | None = None
-    show_in_add_deal_dialog: (
-        GetOrganizationFieldsResponseDataItemUiVisibilityShowInAddDealDialog | None
-    ) = None
-    show_in_add_person_dialog: (
-        GetOrganizationFieldsResponseDataItemUiVisibilityShowInAddDealDialog | None
-    ) = None
+    show_in_add_deal_dialog: GetOrganizationFieldsResponseDataItemUiVisibilityShowInAddDealDialog | None = (
+        None
+    )
+    show_in_add_person_dialog: GetOrganizationFieldsResponseDataItemUiVisibilityShowInAddDealDialog | None = (
+        None
+    )
 
 
 @attr.define(auto_attribs=True, frozen=True, kw_only=True)

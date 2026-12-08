@@ -42,9 +42,7 @@ class PipedriveProjectClient(PipedriveResourceClient):
         return self._send(request, r.GetProjectTasksResponse)
 
     @apiendpoint(url="/api/v1/projects/{id}/activities", method="GET")
-    def get_project_activities(
-        self, request: httpx.Request, /, id: int
-    ) -> r.GetProjectActivitiesResponse:
+    def get_project_activities(self, request: httpx.Request, /, id: int) -> r.GetProjectActivitiesResponse:
         return self._send(request, r.GetProjectActivitiesResponse)
 
     @apiendpoint(url="/api/v2/projects", method="GET")
@@ -54,9 +52,7 @@ class PipedriveProjectClient(PipedriveResourceClient):
         return self._send(request, r.GetProjectsResponse, query=query)
 
     @apiendpoint(url="/api/v2/projects", method="POST")
-    def add_project(
-        self, request: httpx.Request, /, data: s.AddProjectRequest
-    ) -> r.AddProjectResponse:
+    def add_project(self, request: httpx.Request, /, data: s.AddProjectRequest) -> r.AddProjectResponse:
         return self._send(request, r.AddProjectResponse, body=data)
 
     @apiendpoint(url="/api/v2/projects/archived", method="GET")
