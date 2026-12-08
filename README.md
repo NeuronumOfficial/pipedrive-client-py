@@ -1,25 +1,70 @@
 # pipedrive-client
 
-A Python client for the Pipedrive API.
+A Python client library for the Pipedrive REST API. It provides typed request and response models, resource-specific endpoint methods, API-token authentication, pagination models, file uploads and downloads, and context-managed HTTP connections.
 
-## Setup
+## Technology Stack
 
-Install [Pixi](https://pixi.sh), then run:
+- Python 3.11+
+- [HTTPX](https://www.python-httpx.org/) 0.29.x for HTTP requests
+- [attrs](https://www.attrs.org/) 26.1.x for typed models
+- [cattrs](https://cattrs.readthedocs.io/) 26.2.x for model conversion
+- [Pixi](https://pixi.sh/) for environments and project tasks
+- [Hatchling](https://hatch.pypa.io/latest/build/) for packaging
+- [Ruff](https://docs.astral.sh/ruff/) 0.17.6 and [Black](https://black.readthedocs.io/) 26.12.0 for linting and formatting
+- Python `unittest` for tests
 
-```sh
-pixi install
-pixi run test
+## Project Architecture
+
+```text
+PipedriveClient
+  |-- context-managed HTTPX client
+  |-- API-token authentication
+  |-- PipedriveResourceClient
+  |     |-- request construction and serialization
+  |     |-- redirects, response handling, and logging
+  `-- resource descriptors
+        |-- activity, deal, person, organization, ...
+        `-- client.py / schemas.py / responses.py
 ```
 
-## Usage
+`PipedriveClient` owns the shared HTTPX client and exposes resource clients through descriptors. Resource packages contain endpoint methods, attrs/cattrs request and query models, and typed response models. The endpoint decorator builds the Pipedrive URL and hides the internal HTTPX `Request` argument from the public method signature.
 
-Set `PIPEDRIVE_API_BASE_URL` and `PIPEDRIVE_API_TOKEN` in your environment:
+Request models omit unset fields, while response fields remain optional where Pipedrive may omit values. JSON and multipart payloads are serialized according to the endpoint, and successful API responses are converted to typed Python objects.
 
-Endpoint paths are appended to the base URL, preserving any base path prefix.
-Requests inherit the client's API-token header.
-The `apiendpoint` decorator declares each URL and HTTP method and injects the
-request internally. Public signatures expose only endpoint inputs, such as
-`get_deal(id)`, not the injected request.
+## Getting Started
+
+### Prerequisites
+
+- Python 3.11 or newer
+- Pixi
+- A Pipedrive API token and API base URL
+
+### Installation
+
+Clone the repository and install the editable development environment:
+
+```sh
+git clone <repository-url>
+cd pipedrive-client
+pixi install
+```
+
+You can also install the package with pip:
+
+```sh
+python -m pip install .
+```
+
+### Usage
+
+Set the Pipedrive API base URL and token in the environment:
+
+```sh
+export PIPEDRIVE_API_BASE_URL="https://api.pipedrive.com"
+export PIPEDRIVE_API_TOKEN="your-api-token"
+```
+
+Then use the client inside a context manager:
 
 ```python
 import os
@@ -32,139 +77,132 @@ with PipedriveClient(
 ) as client:
     deals = client.deal.get_all_deals()
     deal = client.deal.get_deal(id=42)
-    new_deal = client.deal.create_deal(NewDeal(title="Example"))
+    created = client.deal.create_deal(NewDeal(title="Example deal"))
 ```
 
-The HTTP client is created when the `with` block starts and closed when it
-exits, even if an exception occurs. All resource operations require an active
-`with` block.
+The HTTP client is created when entering the context and closed on exit. Resource operations require an active context manager.
 
-## All resources
-
-Every resource in the [API reference](https://developers.pipedrive.com/docs/api/v1)
-is available as a `PipedriveClient` attribute named after the singular resource:
-`client.activity`, `client.activity_field`, `client.activity_type`, `client.billing`,
-`client.call_log`, `client.channel`, `client.currency`, `client.deal`,
-`client.deal_field`, `client.deal_installment`, `client.deal_product`, `client.file`,
-`client.filter`, `client.goal`, `client.item_search`, `client.lead`,
-`client.lead_field`, `client.lead_label`, `client.lead_source`, `client.legacy_team`,
-`client.mailbox`, `client.meeting`, `client.note`, `client.note_field`,
-`client.organization`, `client.organization_field`,
-`client.organization_relationship`, `client.permission_set`, `client.person`,
-`client.person_field`, `client.pipeline`, `client.product`, `client.product_field`,
-`client.project`, `client.project_board`, `client.project_field`,
-`client.project_phase`, `client.project_template`, `client.recent`, `client.role`,
-`client.stage`, `client.task`, `client.user`, `client.user_connection`,
-`client.user_setting` and `client.webhook`.
-
-Apart from deals, these resources were generated from Pipedrive's
-[v1](https://developers.pipedrive.com/docs/api/v1/openapi.yaml) and
-[v2](https://developers.pipedrive.com/docs/api/v1/openapi-v2.yaml) OpenAPI specs.
-When an operation exists in both versions, only the v2 operation is exposed,
-which matches the reference. Method names are the snake_case `operationId`, for
-example `getPersons` becomes `client.person.get_persons`. Each resource package
-contains:
-
-- `client.py` – one method per operation, with path parameters as arguments;
-- `schemas.py` – typed `<Operation>Query` and `<Operation>Request` models;
-- `responses.py` – a typed `<Operation>Response` model for every operation.
-
-```python
-from pipedrive_client.file.schemas import AddFileRequest
-from pipedrive_client.person.schemas import AddPersonRequest, GetPersonsQuery
-
-# Inside the PipedriveClient with block:
-people = client.person.get_persons(query=GetPersonsQuery(limit=100))
-created = client.person.add_person(AddPersonRequest(name="Jane Doe"))
-upload = client.file.add_file(AddFileRequest(file=("notes.txt", b"hello"), deal_id=42))
-content = client.file.download_file(7)  # bytes
-```
-
-File downloads follow redirects, retaining the API-token header only for
-same-origin redirects. Once removed, the token is not restored on later hops.
-Redirect chains are bounded by the HTTP client's redirect limit.
-
-Operations with required query parameters take the query model as a positional
-argument; otherwise `query=` is keyword-only. The request body is the `data`
-argument, which can be passed positionally. Request models
-omit unset fields at every nesting level. Uploads accept `bytes`, a binary
-file object, or a `(filename, content[, content_type])` tuple. JSON keys that
-are not valid Python names use a trailing underscore or a safe identifier
-(`from_`, `period_start` for `period.start`) and keep the Pipedrive key on
-the wire. Response fields are optional because Pipedrive omits fields
-depending on the request and account. V1 custom fields returned as top-level
-hash keys are not part of the generated models.
-OAuth 2.0 endpoints are not included: they use `oauth.pipedrive.com` and client
-credentials instead of the API token.
-
-## Deal endpoints
-
-All 32 operations in the [Deals reference](https://developers.pipedrive.com/docs/api/v1/Deals)
-are available through `client.deal`, using the API version specified by the
-reference. Existing `get_all_deals`, `get_deal`, and `create_deal` calls still
-return `tuple[Deal, ...]`, `Deal`, and `Deal`, respectively.
-
-Other operations return `ApiResponse[T]` with typed `data`, `additional_data`
-and `related_objects`. Response models live in
-[deal/responses.py](src/pipedrive_client/deal/responses.py); request models live
-in [deal/schemas.py](src/pipedrive_client/deal/schemas.py).
-Custom fields and heterogeneous flow-event payloads remain dictionaries because
-their keys and values depend on the account or event.
+A concrete deal usage example:
 
 ```python
 from pipedrive_client import NewDiscount, UpdateDeal
 from pipedrive_client.deal.schemas import CursorQuery, DealListQuery, DealSearchQuery
 
-# Inside the PipedriveClient with block:
-page = client.deal.get_all_deals_page(
-    query=DealListQuery(status=["open"], limit=100)
-)
-if page.additional_data and page.additional_data.next_cursor:
-    next_page = client.deal.get_all_deals_page(
-        query=DealListQuery(
-            status=["open"], limit=100, cursor=page.additional_data.next_cursor
-        )
-    )
+page = client.deal.get_all_deals_page(query=DealListQuery(status=["open"], limit=100))
 
 updated = client.deal.update_deal(
-    42, UpdateDeal(value=0, custom_fields={"custom_field_key": None})
+    42,
+    UpdateDeal(value=0, custom_fields={"custom_field_key": None}),
 )
+
 discount = client.deal.add_deal_discount(
-    42, NewDiscount(description="Promotion", amount=10, type="percentage")
+    42,
+    NewDiscount(description="Promotion", amount=10, type="percentage"),
 )
+
 followers = client.deal.get_deal_followers(42, query=CursorQuery(limit=100))
-found = client.deal.search_deals("Example", query=DealSearchQuery(fields=["title"]))
+found = client.deal.search_deals(
+    "Example",
+    query=DealSearchQuery(fields=["title"]),
+)
 ```
 
-Query models omit unset values, encode list parameters as comma-separated
-strings, and preserve `False` and `0`. Patch models omit unset fields;
-`custom_fields={"key": None}` explicitly clears that custom field.
-HTTP errors, API-reported failures, and malformed responses raise exceptions.
-Other parameter constraints are validated by Pipedrive.
+List calls retrieve one page. Use the page-oriented method and cursor metadata when pagination across results is required.
 
-List calls retrieve **one page**, not every page. Use `get_all_deals_page` instead
-of `get_all_deals` when you need the next cursor. V2 cursor pagination is exposed
-as `response.additional_data.next_cursor`; V1 offset pagination is exposed as
-`response.additional_data.pagination` (or directly on `additional_data` when the
-API supplies it that way). Some V1 collections return `data=None` when empty.
+## Key Features
 
-| Operation | Method |
-| --- | --- |
-| List deals / list with pagination metadata | `get_all_deals` / `get_all_deals_page` |
-| Deal details / create / update / delete | `get_deal` / `create_deal` / `update_deal` / `delete_deal` |
-| Field changelog / updates / files / mail | `get_deal_changelog` / `get_deal_updates` / `get_deal_files` / `get_deal_mail_messages` |
-| Conversion / conversion status | `convert_deal_to_lead` / `get_deal_conversion_status` |
-| Discounts: list / add / update / delete | `get_deal_discounts` / `add_deal_discount` / `update_deal_discount` / `delete_deal_discount` |
-| Followers: list / changelog / add / delete | `get_deal_followers` / `get_deal_followers_changelog` / `add_deal_follower` / `delete_deal_follower` |
-| Participants: list / changelog / add / delete | `get_deal_participants` / `get_deal_participants_changelog` / `add_deal_participant` / `delete_deal_participant` |
-| Permitted users | `get_deal_users` |
-| Archived deals / search | `get_archived_deals` / `search_deals` |
-| Summary / archived summary | `get_deals_summary` / `get_archived_deals_summary` |
-| Timeline / archived timeline | `get_deals_timeline` / `get_archived_deals_timeline` |
-| Duplicate / merge | `duplicate_deal` / `merge_deals` |
+- Context-managed HTTPX connections
+- Pipedrive API-token authentication
+- Typed endpoint methods for Pipedrive resources
+- Typed attrs/cattrs request, query, and response models
+- Automatic omission of unset request fields
+- JSON, form, multipart, and binary request support
+- Binary file downloads with redirect-token protection
+- Cursor and offset pagination models
+- Pipedrive API and HTTP error propagation
+- Support for Pipedrive v1 and v2 operations, with v2 preferred when both expose the same operation
 
-`get_deals_timeline` and `get_archived_deals_timeline` require a
-`DealTimelineQuery` containing `start_date`, `interval`, `amount`, and `field_key`.
-Archived summary and archived timeline endpoints are deprecated by Pipedrive.
-Deal deletion is permanent after 30 days; successful conversion to a lead marks
-the original deal deleted, and merging changes the source deal.
+## Project Structure
+
+```text
+src/pipedrive_client/
+├── __init__.py                 # Public exports
+├── base_client.py              # Shared HTTP and resource behavior
+├── base_schema.py              # Conversion and serialization primitives
+├── decorators.py               # Endpoint decorator and public signatures
+├── rest_api.py                 # Main PipedriveClient and resource descriptors
+└── <resource>/                 # One package per Pipedrive resource
+    ├── client.py               # Endpoint methods
+    ├── schemas.py              # Request and query models
+    ├── responses.py            # Typed response models
+    └── __init__.py
+```
+
+The repository contains 47 resource packages, including deals, people, organizations, activities, pipelines, projects, files, and webhooks.
+
+## Development Workflow
+
+Use Pixi tasks for local development:
+
+```sh
+pixi install
+pixi run test
+pixi run ruff check .
+pixi run black -l 110 --check .
+```
+
+The lint workflow runs for pushes to `master` and for pull requests. It checks with Python 3.11, Ruff 0.17.6, and Black 26.12.0. Run formatting and lint checks locally before opening a pull request.
+
+A documented branching or release strategy is not currently present in the repository.
+
+## Coding Standards
+
+- Use Python 3.11 syntax and typing where appropriate.
+- Keep public endpoint signatures free of internal HTTPX `Request` parameters.
+- Keep resource code consistent with the `client.py`, `schemas.py`, and `responses.py` package pattern.
+- Use attrs classes for request, response, and query models.
+- Omit unset values from request payloads; preserve explicit `False`, `0`, and user-specified `None` inside custom field dictionaries where clearing is required.
+- Use snake_case for Python methods and attributes.
+- Return typed response models for API operations.
+- Use descriptive logger messages for local validation and API failures.
+- Format Python with Black at a line length of 110 characters.
+- Treat Ruff findings as part of the pull-request quality gate.
+
+## Testing
+
+The project defines this Pixi test task:
+
+```sh
+pixi run test
+```
+
+It expands to:
+
+```sh
+python -m unittest discover -s tests
+```
+
+No `tests/` directory is present in the current checkout, so this task currently has no tests to execute. When adding tests, place them under `tests/` and use `unittest` discovery-compatible modules and methods.
+
+GitHub Actions currently provides lint validation; there is no dedicated test workflow in `.github/workflows` yet.
+
+## Contributing
+
+1. Create a focused branch for your change.
+2. Keep changes scoped to the affected Pipedrive resource or shared client infrastructure.
+3. Follow the existing resource package layout and endpoint decorator pattern.
+4. Add or update typed schemas and response models with the endpoint implementation.
+5. Add focused `unittest` coverage under `tests/` for behavior changes.
+6. Run the test task and both lint/format checks before submitting.
+
+```sh
+pixi run test
+pixi run ruff check .
+pixi run black -l 110 --check .
+```
+
+Before changing shared serialization or HTTP behavior, inspect [base_client.py](src/pipedrive_client/base_client.py), [base_schema.py](src/pipedrive_client/base_schema.py), and [decorators.py](src/pipedrive_client/decorators.py) because those modules affect every resource.
+
+## License
+
+MIT License. See [LICENSE](LICENSE).
