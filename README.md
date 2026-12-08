@@ -55,6 +55,8 @@ You can also install the package with pip:
 python -m pip install .
 ```
 
+The distribution is named `pipedrive-client-py`; the Python import package remains `pipedrive_client`.
+
 ### Usage
 
 Set the Pipedrive API base URL and token in the environment:
