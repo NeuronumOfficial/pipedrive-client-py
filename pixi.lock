@@ -1927,7 +1927,7 @@ packages:
   size: 368181
   timestamp: 1795494307922
 - pypi: .
-  name: pipedrive-client
+  name: pipedrive-client-py
   requires_dist:
   - httpx>=0.29.0,<0.30
   - attrs>=26.1.0,<27

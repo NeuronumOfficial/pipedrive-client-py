@@ -1,7 +1,7 @@
 [project]
 dependencies = ["httpx>=0.29.0,<0.30", "attrs>=26.1.0,<27", "cattrs>=26.2.1,<27"]
 description = "A Python client for the Pipedrive API."
-name = "pipedrive-client"
+name = "pipedrive-client-py"
 readme = "README.md"
 requires-python = ">= 3.11"
 version = "0.1.0"
@@ -10,12 +10,15 @@ version = "0.1.0"
 build-backend = "hatchling.build"
 requires = ["hatchling"]
 
+[tool.hatch.build.targets.wheel]
+packages = ["src/pipedrive_client"]
+
 [tool.pixi.workspace]
 channels = ["conda-forge"]
 platforms = ["linux-64", "linux-aarch64", "osx-64", "osx-arm64", "win-64"]
 
 [tool.pixi.pypi-dependencies]
-pipedrive_client = { path = ".", editable = true }
+pipedrive-client-py = { path = ".", editable = true }
 ipykernel = ">=6.25.0,<7"
 
 [tool.pixi.tasks]

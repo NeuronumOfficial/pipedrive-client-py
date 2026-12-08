@@ -49,10 +49,20 @@ cd pipedrive-client
 pixi install
 ```
 
-You can also install the package with pip:
+You can also install the package from PyPI:
 
 ```sh
-python -m pip install .
+python -m pip install pipedrive-client-py
+```
+
+### Releasing
+
+Pushing a `v*` tag runs [publish.yml](.github/workflows/publish.yml), which builds the package and uploads it to PyPI. The tag must match `version` in `pyproject.toml`. Requires the `PYPI_API_TOKEN` repository secret.
+
+```sh
+# bump version in pyproject.toml, commit, then:
+git tag v0.1.0
+git push origin v0.1.0
 ```
 
 ### Usage
