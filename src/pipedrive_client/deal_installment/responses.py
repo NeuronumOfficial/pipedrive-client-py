@@ -13,9 +13,15 @@ class GetInstallmentsResponseDataItem(ModelBase):
 
 
 @attr.define(auto_attribs=True, frozen=True, kw_only=True)
+class GetInstallmentsResponseAdditionalData(ModelBase):
+    next_cursor: str | None = None
+
+
+@attr.define(auto_attribs=True, frozen=True, kw_only=True)
 class GetInstallmentsResponse(ModelBase):
     success: bool | None = None
     data: tuple[GetInstallmentsResponseDataItem, ...] | None = None
+    additional_data: GetInstallmentsResponseAdditionalData | None = None
 
 
 @attr.define(auto_attribs=True, frozen=True, kw_only=True)
