@@ -1,0 +1,13 @@
+# pixi environments
+.pixi/*
+!.pixi/config.toml
+
+# Python artifacts
+__pycache__/
+*.py[cod]
+.venv/
+build/
+dist/
+
+# Mac artifacts
+.DS_Store
