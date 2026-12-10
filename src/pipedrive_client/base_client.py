@@ -33,6 +33,18 @@ def _strip_none(value: Any) -> Any:
     return value
 
 
+def _pipedrive_error_message(response: httpx.Response) -> str | None:
+    try:
+        payload = response.json()
+    except ValueError:
+        return None
+    if not isinstance(payload, dict) or not payload.get("error"):
+        return None
+    code = payload.get("code")
+    suffix = f" [code: {code}]" if code else ""
+    return f"Pipedrive request failed ({response.status_code}): {payload['error']}{suffix}"
+
+
 class PipedriveResourceClient:
     _converter: cattr.Converter = converter
 
@@ -88,6 +100,9 @@ class PipedriveResourceClient:
                 next_request.headers.pop("X-API-TOKEN", None)
             response = self._httpx_client.send(next_request, follow_redirects=False)
             redirects += 1
+        if response.is_error and (message := _pipedrive_error_message(response)):
+            self._logger.error(message)
+            raise httpx.HTTPStatusError(message, request=response.request, response=response)
         response.raise_for_status()
         if binary:
             self._logger.info(f"Completed {request.method} {request.url.path}")
